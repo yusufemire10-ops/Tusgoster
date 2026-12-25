@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-            - run: |
+      - run: |
           unzip -o tusgoster.zip
           sed -i 's/Process pr = (Process)/java.lang.Process pr = (java.lang.Process)/' app/src/main/java/com/tus/goster/MainActivity.java
           gradle :app:assembleDebug
